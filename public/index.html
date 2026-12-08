@@ -22,8 +22,8 @@
       <dt>Deployed at</dt><dd id="deployedAt">–</dd>
     </dl>
     <script type="module">
-      import { greeting } from './greeting.js';
-      document.getElementById('greeting').textContent = greeting('');
+      import { greeting, nameFromQuery } from './greeting.js';
+      document.getElementById('greeting').textContent = greeting(nameFromQuery(window.location.search));
       fetch(`./version.json?t=${Date.now()}`)
         .then((answer) => answer.json())
         .then((version) => {
